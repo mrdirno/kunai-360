@@ -10,5 +10,6 @@
   "spinoffs": [],
   "amended": [],
   "evals": "generator/verify.py",
-  "_note": "L1 and not L2: every shipped change carries an eval — verify.py grew 12 checks for the v4.1 pass and returns 26/26 on the shipped STLs, and the changelog maps each operator complaint to the constant it moved. L2 would need a wish queue with a terminal state for every wish, and there is none yet; issues are the channel and nothing tracks them to shipped or declined."
+  "_note": "L1 and not L2: every shipped change carries an eval — verify.py grew 12 checks for the v4.1 pass and returns 26/26 on the shipped STLs, and the changelog maps each operator complaint to the constant it moved. L2 would need a wish queue with a terminal state for every wish, and there is none yet; issues are the channel and nothing tracks them to shipped or declined. Licence is split on purpose: the generator and verifier are MIT, and the kunai silhouette — a family member's paper drawing, given freely and never given to be sold — is CC-BY-NC-4.0 in LICENSE-DESIGN. Kept in two files so an automated check reads a clean SPDX id on the code rather than NOASSERTION on everything.",
+  "license_design": "CC-BY-NC-4.0"
 }

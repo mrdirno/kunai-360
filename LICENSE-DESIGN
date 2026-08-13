@@ -1,0 +1,22 @@
+# The kunai form — CC BY-NC 4.0
+
+The CODE in this repository is MIT; see LICENSE. That covers the generator, the
+verifier, and everything that computes geometry.
+
+The kunai SILHOUETTE is not the author's. It began as a drawing on paper by a family
+member who asked for a printed kunai, and it is shared here under
+Creative Commons Attribution-NonCommercial 4.0 International:
+
+    https://creativecommons.org/licenses/by-nc/4.0/
+
+That covers the outline and the printed models in `models/`. Use them, remix them,
+print them, improve them — but not to sell.
+
+The split is deliberate rather than tidy. The mechanism is the author's own work and
+he would like people to take it. The shape came from someone else, was given freely,
+and was never given to be sold, so the more protective term is the honest one to put
+on it.
+
+Two separate files rather than one with a paragraph appended, so an automated licence
+check reads MIT on the code cleanly instead of returning NOASSERTION on the whole
+repository.

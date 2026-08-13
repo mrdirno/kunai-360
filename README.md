@@ -72,4 +72,7 @@ because every constant in here came from someone printing it and complaining.
 There is a physical card for this project: tap it and it opens this repository.
 The cards are made with [Card Studio](https://mrdirno.github.io/vibe-cards/studio/).
 
-MIT. Do what you like with it.
+**Licence, split on purpose.** The generator and the verifier are MIT — take them.
+The kunai silhouette is not the author's: it came from a family member's drawing,
+given freely and never given to be sold, so the form and the printed models are
+CC BY-NC 4.0. See [`LICENSE`](LICENSE) and [`LICENSE-DESIGN`](LICENSE-DESIGN).
