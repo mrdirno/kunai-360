@@ -5,11 +5,11 @@
   "summary": "A printable Insta360 ONE X housing generated from code, with a 26-check geometric verifier.",
   "level": "L1",
   "license": "MIT",
-  "wish_channel": "https://github.com/mrdirno/kunai-360/issues",
+  "wish_channel": "mailto:drinoman@gmail.com?subject=Wish%20it%20better%20%E2%80%94%20KUNAI-001",
   "origin": null,
   "spinoffs": [],
   "amended": [],
   "evals": "generator/verify.py",
-  "_note": "L1 and not L2: every shipped change carries an eval — verify.py grew 12 checks for the v4.1 pass and returns 26/26 on the shipped STLs, and the changelog maps each operator complaint to the constant it moved. L2 would need a wish queue with a terminal state for every wish, and there is none yet; issues are the channel and nothing tracks them to shipped or declined. Licence is split on purpose: the generator and verifier are MIT, and the kunai silhouette — a family member's paper drawing, given freely and never given to be sold — is CC-BY-NC-4.0 in LICENSE-DESIGN. Kept in two files so an automated check reads a clean SPDX id on the code rather than NOASSERTION on everything.",
+  "_note": "wish_channel is the mailto because that is the only field a machine reads — it does not traverse the page looking for a better route. This page has carried that exact mailto since it went up; the manifest declared the issue tracker beside it, so a crawler saw the account-gated route and the human saw the open one. Fixed under WISH_IT_BETTER.md v1.0.1, which is a clarification and not a new rule, so this manifest stays wish-it-better/1.0 and the level does not move. `amended` stays empty on purpose: this project inherits that amendment, it did not contribute it. Issues remain a good second route for anyone who already has an account. L1 and not L2: every shipped change carries an eval — verify.py grew 12 checks for the v4.1 pass and returns 26/26 on the shipped STLs, and the changelog maps each operator complaint to the constant it moved. L2 would need a wish queue with a terminal state for every wish, and there is none yet; issues are the channel and nothing tracks them to shipped or declined. Licence is split on purpose: the generator and verifier are MIT, and the kunai silhouette — a family member's paper drawing, given freely and never given to be sold — is CC-BY-NC-4.0 in LICENSE-DESIGN. Kept in two files so an automated check reads a clean SPDX id on the code rather than NOASSERTION on everything.",
   "license_design": "CC-BY-NC-4.0"
 }
