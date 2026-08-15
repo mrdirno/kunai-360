@@ -100,48 +100,48 @@ results.append(("v4.1 front LED slit DOWN (LED_X = top-104.85)", near(k.BODY_X1 
 results.append(("v4.1 bottom mic UP (MIC2_X = bottom+4.65)",   near(k.MIC2_X - k.BODY_X0, 4.65)))
 results.append(("v4.1 back-middle LED DOWN (BACK_LED_X = top-55.25)", near(k.BODY_X1 - k.BACK_LED_X, 55.25)))
 
-# ============================ QN_VL_944 — sub-RES realized-center audit (L945) ============================
-# The L944 carry-over: "report intended-vs-MESHED feature-center delta — quantify whether the 0.25mm
-# nudges actually land or get voxel-rounded." The checks above assert the CONSTANT moved (C) and that
-# VOID exists at the new spot (A/B); they do NOT measure where the realized void CENTROID actually is.
-# This audit sweeps the void along each feature's primary axis (X, the length axis where the nudges
-# act) and reports the realized centroid vs the intended center. Sovereign source = the voxel volume.
-def realized_center_x(cx_intended, face_z, dy=0.0, half_span=8.0):
-    """Centroid (along X) of the void column at (CY+dy, face_z) within +-half_span of intended."""
-    xs = np.arange(cx_intended - half_span, cx_intended + half_span + 1e-6, k.RES)
-    void_xs = [x for x in xs if is_void(x, CY + dy, face_z)]
-    if not void_xs:
-        return None, 0
-    return float(np.mean(void_xs)), len(void_xs)
-
-# front-face features sit just under the +Z surface; sample at THICK-0.5
-FRONT_Z = THICK - 0.5
-audit = [
-    ("lens (DOWN 0.25)",   k.LENS_CX,   FRONT_Z, 0.0, k.RLENS + 2),
-    ("display (UP 0.25)",  k.DISP_X,    FRONT_Z, 0.0, k.DISP_R + 2),
-    ("mid-btn (DOWN 0.25)",k.MIDBTN_X,  FRONT_Z, 0.0, k.MIDBTN_R + 2),
-    ("sm-btn (DOWN 0.25)", k.SMBTN_X,   FRONT_Z, 0.0, k.SMBTN_R + 2),
-    ("top-mic (UP 0.25)",  k.MIC_X,     FRONT_Z, 0.0, k.MIC_R + 2),
-]
-print("\n=== QN_VL_944 realized-center audit (RES=%.2fmm voxel; |delta| < RES/2 = landed sub-voxel) ===" % k.RES)
-VOX_NOISE = k.RES / 2.0
-audit_ok = True
-for name, cx, fz, dy, span in audit:
-    rc, n = realized_center_x(cx, fz, dy, span)
-    if rc is None:
-        print(f"  [n/a ] {name:22s} intended X={cx:.3f} — no void found at sample plane")
-        audit_ok = False
-        continue
-    d = rc - cx
-    tag = "LANDED" if abs(d) <= VOX_NOISE else ("within-1vox" if abs(d) <= k.RES else "OFF")
-    if abs(d) > k.RES:
-        audit_ok = False
-    print(f"  [{tag:11s}] {name:22s} intended X={cx:.3f}  realized X={rc:.3f}  delta={d:+.3f}mm (n={n})")
-
+# ============================ QN_VL_944 — realized-center audit: WITHDRAWN (2026-08-15) ==================
+# This file used to end with a "sub-RES realized-center audit" that swept a 1-D column of void along X
+# inside a +-(R+2) window and reported its mean as the feature's realized centre. It made this script
+# exit 1 on a CORRECT part, every run, for months. It is deleted rather than repaired, and the number
+# it produced is written down here because a reader who saw it deserves to learn what it was.
+#
+# It reported:  [OFF] top-mic  intended X=142.880  realized X=142.280  delta=-0.600mm (n=12)
+# The mic is not displaced. Measured on the shipped mesh — the thing a reader prints — its aperture
+# centres at X=142.918, delta +0.038 mm, about one fifteenth of a voxel, and BETTER centred than the
+# lens and display the same audit called LANDED.
+#
+# The -0.600 decomposes exactly. The window ran 139.530..146.030 and caught 12 void samples. NINE are
+# the mic's own funnel (mean 143.030); THREE — at x = 139.5, 140.0, 140.5 — are the LENS countersink,
+# 16.9 mm away, whose flare reaches into the window at that depth. (9*143.030 + 3*140.030)/12 = 142.280.
+# The statistic was averaging two different holes.
+#
+# Three independent controls establish it was the metric and not the geometry:
+#   * MIC2, the same primitive with no neighbour within 8 mm, was reported -0.350 mm; its true realized
+#     centre is -0.006 mm. A 55x overstatement with nothing to blame it on.
+#   * Holding the geometry fixed and sweeping only half_span moves the answer from +0.000 to -2.517 mm.
+#     The output was a function of the knob.
+#   * Its `lens` row read 126.230 — which is exactly BODY_X1 - 23.0, the PRE-v4.1 constant. The metric's
+#     output on a landed nudge was numerically indistinguishable from that nudge having been reverted.
+#   * The sample plane compounded it: FRONT_Z = THICK-0.5 = 23.000 is snapped by idx() to z = 23.150,
+#     the topmost solid row, where every countersink is at its widest and the funnels have merged.
+#
+# THE MEASUREMENT IT WAS REACHING FOR NOW LIVES IN generator/verify_stl.py, check 4, done on
+# models/*.stl instead of on this volume: a 2-D centroid of each aperture's own cross-section taken in
+# the STRAIGHT BORE below every countersink, where no neighbour can contribute. All six apertures land
+# within 0.038 mm.
+#
+# AND THE DEFECT IT WAS ACCIDENTALLY POINTING AT IS REAL, so this is not simply a false alarm removed.
+# The lens and top-mic countersinks MERGE: land = (MIC_X - MIC_R - CS_R_MIC) - (LENS_CX + RLENS + CS_R)
+# = 0.350 - CS_R_MIC = -0.750 mm, while CS_R_MIC's own comment on line 221 says the smaller funnel
+# exists "so they don't merge". verify_stl.py check 2 asserts that land and FAILS on it today. The audit
+# flagged the right feature for the wrong reason; the replacement flags the right feature for the right
+# one, with a number a fix can be measured against.
 print("\n=== KUNAI v4 GEOMETRIC VERIFICATION ===")
 ok = True
 for name, passed in results:
     print(f"  [{'PASS' if passed else 'FAIL'}] {name}")
     ok = ok and passed
-print(f"\n{'ALL PASS' if ok else 'SOME FAILED'}  |  realized-center audit: {'OK' if audit_ok else 'REVIEW'}")
-exit(0 if (ok and audit_ok) else 1)
+print(f"\n{'ALL PASS' if ok else 'SOME FAILED'}")
+print("realized feature centres are measured at the artifact: python3 generator/verify_stl.py")
+exit(0 if ok else 1)
