@@ -43,8 +43,9 @@ lens head. All moves are pure position changes **except** the battery door, whic
 | back-middle LED **down** 0.25 | `BACK_LED_X` 55.0→55.25 from top | `BACK_LED_X` |
 
 The one real **cutout-size** change is the battery door (taller); all 0.25 mm items only relocate existing
-openings. `_verify_kunai_v4.py` gained 12 v4.1 checks (door-top extended, door-bottom unchanged, oval shifted
-up, each nudge constant landed) → **26/26 PASS**. STLs regenerated, both halves watertight.
+openings. `generator/verify.py` gained 12 v4.1 checks (door-top extended, door-bottom unchanged, oval shifted
+up, each nudge constant landed) → **26/26 checks pass, and the run exits 1** (see the note below).
+STLs regenerated, both halves watertight — asserted by the generator at export, not by the verifier.
 
 ## ⚠ Cavity height caveat (read before printing)
 `CAV_T` is now **17.5 mm**, which is **below the 18.3 mm caliper body** thickness in the CAD notes. It only
@@ -58,9 +59,18 @@ why** — bump `CAV_T` back toward 18.3. Width (49.6→48.6) had real 1.6 mm slo
 | Top (+Z) | `kunai_top.stl` | 182 × 78 × 12 mm | ~255 k | ✅ |
 
 ## Verification (sovereign, geometric — not just "it ran")
-`../../models/_verify_kunai_v4.py` re-runs `build_volume()` and asserts the volume itself: finger hole open
+`generator/verify.py` re-runs `build_volume()` and asserts the volume itself: finger hole open
 through the seam, battery cut on −Y / not +Y, charge cut on +Y / not −Y, countersink flares wider at the
-surface (r 6.5 > 4.5), mic Ø2.7, CAV_W 48.6, CAV_T 17.5 → **ALL PASS**.
+surface (r 6.5 > 4.5), mic Ø2.7, CAV_W 48.6, CAV_T 17.5 → **all 26 checks pass**.
+
+**The run still exits 1, and this file was the last surface that did not say so.** After the
+checks, `verify.py` runs an independent realized-centre audit and ends
+`exit(0 if (ok and audit_ok) else 1)`. Today: `ALL PASS  |  realized-center audit: REVIEW` —
+the top mic realizes at X=142.280 against an intended 142.880, delta **−0.600 mm**, where the
+audit defines landed as `|delta| < RES/2` = 0.25 mm on a 0.50 mm voxel. Checks passing is not
+the run passing. Two corrections come with it: the file it names is `generator/verify.py` —
+`_verify_kunai_v4.py` has never existed in this repository — and it verifies the **rebuilt
+voxel volume**, never the STLs in `models/`, which is the clause holding this project at L0.
 
 ## Print orientation (unchanged QCC-4)
 Each half **broad-face DOWN, seam UP**. v4 makes that brim-free on **both** halves (island-cleaned extruded

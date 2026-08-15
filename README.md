@@ -44,10 +44,28 @@ camera will not drop in, that is why** — raise `CAV_T` toward 18.3. Width had 
 1.6 mm of slop and is the safe axis to tighten; height is not.
 
 Verification is geometric, not "it ran": `verify.py` checks that each feature landed
-where the constant said, that the tongue-and-groove seal is broken across the door and
-port so the rim cannot block them, and that both halves are watertight. It returns 26/26
-— **against the voxel volume it rebuilds in memory, not against the STLs in `models/`.**
-It imports the generator and calls `build_volume()`; it opens no file.
+where the constant said, and that the tongue-and-groove seal is broken across the door
+and port so the rim cannot block them. It returns 26/26 — **against the voxel volume it
+rebuilds in memory, not against the STLs in `models/`.** It imports the generator and
+calls `build_volume()`; it opens no file.
+
+Two further things this paragraph claimed and did not deliver, both found by an
+adversarial pass on 2026-08-14 and both corrected here rather than quietly dropped.
+
+It said `verify.py` also checks "that both halves are watertight". **It does not.** The
+`assert m.is_watertight` lives in the generator's `main()`; `verify.py` imports that module
+under the name `kv4`, so its `if __name__ == "__main__"` guard never fires and the assert
+never runs. The one entry point `verify.py` calls is `build_volume()`, whose call graph
+contains no mesh code at all. Watertightness is asserted when you *generate* the STLs, not
+when you verify them — which is the same E2 gap as the sentence below, one clause to the
+left. Absence of the token was not the proof; reachability was.
+
+And 26/26 is **not the run's verdict**. The script ends `exit(0 if (ok and audit_ok) else
+1)`, and today it exits **1**: `ALL PASS  |  realized-center audit: REVIEW`, because the
+top mic realizes at X=142.280 against an intended 142.880 — delta -0.600 mm, where the
+audit's own header defines landed as `|delta| < RES/2` = 0.25 mm on a 0.50 mm voxel. The
+twenty-six checks pass. The run does not, and quoting the count without the exit code is
+how that stayed invisible.
 
 That distinction is not pedantry, and this line used to hide it by reading "26/26 on the
 shipped models". If you print the meshes in `models/` rather than regenerating them,
@@ -77,7 +95,12 @@ Fork it, point your agent at it, and send the improvement back — or just open 
 saying what did not fit. Print-test feedback is the most valuable thing you can send,
 because every constant in here came from someone printing it and complaining.
 
-There is a physical card for this project: tap it and it opens this repository.
+There is a physical card for this project: tap it and it opens **this page**, not this
+repository. The chip carries `persona500.com/c/KUNAI-001`, which redirects to
+<https://mrdirno.github.io/kunai-360/> (measured 2026-08-14: 302, against a random-slug
+control on the same prefix that lands elsewhere). The distinction is the network's
+`shape.site` rule and it is load-bearing: a chip is permanent, so its destination has to
+be a surface that can be edited the day someone asks, and a repo page is not that.
 The cards are made with [Card Studio](https://mrdirno.github.io/vibe-cards/studio/).
 
 **Licence, split on purpose.** The generator and the verifier are MIT — take them.
