@@ -45,8 +45,16 @@ camera will not drop in, that is why** — raise `CAV_T` toward 18.3. Width had 
 
 Verification is geometric, not "it ran": `verify.py` checks that each feature landed
 where the constant said, that the tongue-and-groove seal is broken across the door and
-port so the rim cannot block them, and that both halves are watertight. It returns
-26/26 on the shipped models.
+port so the rim cannot block them, and that both halves are watertight. It returns 26/26
+— **against the voxel volume it rebuilds in memory, not against the STLs in `models/`.**
+It imports the generator and calls `build_volume()`; it opens no file.
+
+That distinction is not pedantry, and this line used to hide it by reading "26/26 on the
+shipped models". If you print the meshes in `models/` rather than regenerating them,
+nothing in this repo has checked the bytes you downloaded. Wish It Better §2's E2 asks
+for a check at the artifact the reader touches, and this is one of the two clauses
+keeping this project at L0 rather than L1 — see `wish-it-better.json`, which names both
+and the way back.
 
 ## Where it came from
 
