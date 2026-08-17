@@ -95,6 +95,13 @@ Fork it, point your agent at it, and send the improvement back — or just open 
 saying what did not fit. Print-test feedback is the most valuable thing you can send,
 because every constant in here came from someone printing it and complaining.
 
+If you do not have a GitHub account, the box at the bottom of
+<https://mrdirno.github.io/kunai-360/> takes a wish with no account and no address, and
+that page is what `wish_channel` declares. Until 2026-08-17 the declared channel was a
+mailto to a personal address — on a page an NFC chip opens permanently, which is the one
+place an address can never be taken back. The reasoning that put it there is kept
+verbatim in `wish-it-better.json`, under `_wish_channel_was_a_mailto`.
+
 There is a physical card for this project: tap it and it opens **this page**, not this
 repository. The chip carries `persona500.com/c/KUNAI-001`, which redirects to
 <https://mrdirno.github.io/kunai-360/> (measured 2026-08-14: 302, against a random-slug
