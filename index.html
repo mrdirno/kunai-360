@@ -48,14 +48,48 @@ pre{background:#08090a;border:1px solid var(--rule);border-radius:8px;padding:14
   overflow-x:auto;font-size:11.5px;line-height:1.8;color:var(--dim);margin:0 0 16px}
 a{color:var(--steel);text-decoration:none;border-bottom:1px solid var(--rule)}
 a:hover,a:focus-visible{border-bottom-color:var(--steel)}
-/* wish it better — sparkle for the wish, rising arrow for the better */
-.wish{display:flex;align-items:center;gap:11px;margin:46px 0 0;padding:15px 20px;
-  border:1px solid var(--rule);border-radius:999px;text-decoration:none;color:var(--steel);
-  background:rgba(143,163,176,.04);transition:background .2s,border-color .2s}
-.wish:hover,.wish:focus-visible{background:rgba(143,163,176,.1);border-color:var(--steel)}
-.wish .mk{width:22px;height:22px;flex:0 0 22px}
-.wish b{font-weight:400;font-size:14px;color:var(--ink);display:block;line-height:1.35}
-.wish i{font-style:normal;font-size:11px;color:var(--faint);display:block;line-height:1.45;margin-top:2px}
+/* wish it better — sparkle for the wish, rising arrow for the better. Inline SVG drawn
+   on currentColor, so it inherits the page and costs no asset and no request.
+
+   THIS WAS A MAILTO PILL UNTIL 2026-08-17, and the pill's rules (.wish, .wish:hover,
+   .wish b, .wish i) went out with the link. The argument for it was decent: mail is
+   already on the phone of whoever taps the card and already signed in, while a form
+   needs a backend and an issue needs an account.
+
+   Two things that argument did not weigh, both reported from a phone about the sibling
+   Guatemala card and both true here, on the same address and the same kind of surface.
+   FIRST, the address cannot be recalled. The URL is burned into a chip, the chip opens
+   this page forever, and a page a chip opens is the one place a personal address must
+   never sit — not because mail is a bad channel, but because this particular publication
+   has no undo. SECOND, it misdescribed where a wish goes. Nobody's inbox is the queue;
+   what reads a wish is a list plus the checks run against it, so a page promising a
+   person on the other end was making a promise it does not keep.
+   And a textarea with one button is FEWER steps than composing mail, not more: no
+   account, no address, no mail app. The mark was never the mailto's, so it moved into
+   the heading of the section below instead of leaving with it. */
+.well{margin:46px 0 0;padding:20px;border:1px solid var(--rule);border-radius:10px;
+  background:rgba(143,163,176,.04)}
+.well h2{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--steel);
+  margin:0 0 8px;display:flex;align-items:center;gap:9px}
+.well .mk{width:22px;height:22px;flex:0 0 22px}
+.well p{font-size:12.5px;line-height:1.68;color:var(--dim);margin:0 0 13px}
+/* 16px on the field is not a taste call: iOS Safari zooms the whole page in when it
+   focuses an input smaller than that, and this page is opened by a phone held against
+   a chip. The inset colour is the one <pre> already uses, so the box reads as part of
+   this page rather than as browser furniture, and 48px is the smallest button a thumb
+   hits reliably. */
+.well textarea{width:100%;min-height:104px;padding:13px;border-radius:8px;
+  border:1px solid var(--rule);background:#08090a;color:var(--ink);
+  font:400 16px/1.55 var(--mono);resize:vertical}
+.well textarea::placeholder{color:var(--faint)}
+.well .send{margin-top:12px;width:100%;min-height:48px;padding:0 22px;border:0;
+  border-radius:999px;background:var(--steel);color:var(--bg);
+  font:400 15px/1 var(--mono);letter-spacing:.02em;cursor:pointer}
+.well .send:disabled{opacity:.6;cursor:default}
+/* The two accent colours this page already owns: --edge for the confirmation, the warn
+   block's orange for a failure. No new colour enters the palette for a status line. */
+.well .said{font-size:11px;line-height:1.7;margin:11px 0 0;color:var(--edge)}
+.well .said.failed{color:#e0a184}
 .wish-note{font-size:10.5px;line-height:1.7;color:var(--faint);margin:11px 2px 0;text-align:center}
 footer{margin-top:42px;padding-top:22px;border-top:1px solid var(--rule);
   font-size:10.5px;line-height:1.85;color:var(--faint)}
@@ -121,12 +155,19 @@ python3 generator/verify.py              # 26 checks, exits 1 on any failure</pr
     get the same real maze and the grooves carry no internal overhang.</p>
   </div>
 
-  <a class="wish" href="mailto:drinoman@gmail.com?subject=Wish%20it%20better%20%E2%80%94%20KUNAI-001&body=What%20should%20change%3F%20If%20you%20printed%20it%2C%20what%20did%20not%20fit%3F%0A%0A%0A%E2%80%94%0Acard%20KUNAI-001">
-    <svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 20 Q10.9 14.9 15.8 14 Q10.9 13.1 10 8 Q9.1 13.1 4.2 14 Q9.1 14.9 10 20 Z" fill="currentColor" stroke="none"/><path d="M16 9.5 L18.5 7 L21 9.5"/><path d="M18.5 7 L18.5 13.5"/></svg>
-    <span style="display:block"><b>Ask for something · Wish it better</b>
-    <i>Something not fitting? Want a version for another camera? Say so.</i></span>
-  </a>
-  <p class="wish-note">Opens your phone's mail app — no account, no password.<br>
+  <section class="well">
+    <h2><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 20 Q10.9 14.9 15.8 14 Q10.9 13.1 10 8 Q9.1 13.1 4.2 14 Q9.1 14.9 10 20 Z" fill="currentColor" stroke="none"/><path d="M16 9.5 L18.5 7 L21 9.5"/><path d="M18.5 7 L18.5 13.5"/></svg>Ask for something · Wish it better</h2>
+    <p>Printed it and something did not fit? Want it sized for another camera? Write it
+    here and press the button. No account, no email address, no password.</p>
+    <p>A print complaint is the most useful thing you can send. Every constant in the
+    generator is a number because somebody printed this case and said what was wrong.</p>
+    <label for="wish" style="position:absolute;left:-9999px">Your wish</label>
+    <textarea id="wish" placeholder="It did not fit because…"></textarea>
+    <button class="send" id="send" type="button" data-wish-well>Send it</button>
+    <p class="said" id="said" hidden></p>
+  </section>
+  <p class="wish-note">What you write goes into a queue that gets worked. It does not
+  land in anyone's inbox.<br>
   Or open an <a href="https://github.com/mrdirno/kunai-360/issues">issue on GitHub</a>
   if you would rather.</p>
 
@@ -137,4 +178,88 @@ python3 generator/verify.py              # 26 checks, exits 1 on any failure</pr
     card made with <a href="https://mrdirno.github.io/vibe-cards/studio/">Card Studio</a>
   </footer>
 </div>
+<script>
+/* THE WISHING WELL, which replaced a mailto to a personal address on 2026-08-17.
+   A chip cannot be rewritten, so this page is permanently what KUNAI-001 opens, and an
+   address published here is published for as long as the card exists. The mailto was
+   also the wrong description of what happens next: a wish is read against a list of
+   checks, not by somebody at an inbox. This posts the typed text into that queue, where
+   it has a status something can move.
+
+   THE KEY BELOW IS PUBLIC BY DESIGN and is not new here — the same anon key ships in
+   every card page on this network, so adding one more copy discloses nothing that was
+   not already downloadable. Row-level security is what makes that safe: it is meant to
+   allow one fresh row to be INSERTed and nothing else.
+
+   MEASURED THE MORNING THIS SHIPPED, before the mailto came off, because "insert-only"
+   is a claim about a policy and this project's own eval bar says a claim is refuted
+   until someone runs it:
+     · INSERT works. One probe row posted with exactly these headers and these five
+       fields answered HTTP 201, preference-applied: return=minimal, and the row was
+       then seen in the queue by a reader holding a different, private credential.
+     · IT CANNOT READ THE QUEUE. GET …/vibe_card_wishes?select=id&limit=1 with this key
+       answers HTTP 200 with a body of [] and a masked content-range — the header reads
+       star, slash, star instead of a row count, spelled out in words here because those
+       two characters typed literally would end this comment and take the whole script
+       with them. So even the size of the queue does not come back. Not an error: an
+       empty result, which is what an insert-only policy looks like from outside.
+     · IT CANNOT EVEN SEE WHAT IT JUST WROTE. The 201 carries no Location header and no
+       body, so the id of the new row is not recoverable with this key.
+     · UPDATE and DELETE ARE NOT TESTED, on purpose: the only way to test them is to try
+       to alter wishes other people left. So "cannot edit, cannot delete, cannot forge a
+       status" is the policy's stated intent and not a reproduction on file, and by this
+       project's own bar that half stays refuted until it is proved against a throwaway
+       row.
+
+   ONE OUTBOUND CALL, AND ONLY ON A PRESS. The fonts and both figures on this page are
+   inline data: URIs specifically so that tapping the card contacts no third party. That
+   property survives: nothing here runs until the button is pressed, and what it then
+   sends is the typed text, the card id and this page's own URL. Nothing personal unless
+   the person types it, and nothing a wish contains is fetched, opened or executed. */
+(function () {
+  var WELL = "https://fxjucjvfmklbpapretzr.supabase.co/rest/v1/vibe_card_wishes",
+      KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ4anVjanZmbWtsYnBhcHJldHpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg2OTQwNzUsImV4cCI6MjA4NDI3MDA3NX0.UVQm1A4okSvej0UJLiKetiFuB4H9Prjv4rYcnGYVBYs";
+  var box = document.getElementById('wish'), btn = document.getElementById('send'),
+      said = document.getElementById('said');
+  if (!box || !btn) return;
+  var label = btn.textContent;
+
+  // The status line is optional on purpose. A wish that was accepted must not be lost to
+  // a TypeError because one <p> was renamed — the post is the thing that matters, the
+  // sentence about it is not.
+  function tell(msg, failed) {
+    if (!said) return;
+    said.className = failed ? 'said failed' : 'said';
+    said.textContent = msg;
+    said.hidden = false;
+  }
+
+  btn.addEventListener('click', function (ev) {
+    ev.preventDefault();
+    var text = (box.value || '').trim();
+    // An empty press is a misfire, not a wish. Focus the box rather than posting a blank
+    // row into a queue a person has to read.
+    if (text.length < 2) { box.focus(); return; }
+    btn.disabled = true; btn.textContent = "Sending…";
+    fetch(WELL, {
+      method: 'POST',
+      headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY,
+                 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ card_id: "KUNAI-001", wish: text, kind: 'improve',
+                             lang: "en", page_url: location.href })
+    }).then(function (r) {
+      // A 4xx from PostgREST is still a resolved promise, so the status has to be checked
+      // explicitly — otherwise a refused insert reads to the visitor as a sent wish.
+      if (!r.ok) throw new Error(r.status);
+      box.value = ''; btn.textContent = label; btn.disabled = false;
+      tell("Got it. It goes into the queue, and the case changes.", false);
+    }).catch(function () {
+      // Leave the text in the box. Clearing it on a failure destroys what the person
+      // wrote, and they came here from a physical card with no way to get it back.
+      btn.textContent = label; btn.disabled = false;
+      tell("That did not send. Try again, or open a GitHub issue.", true);
+    });
+  });
+})();
+</script>
 </body></html>
